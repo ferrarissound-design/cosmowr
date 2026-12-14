@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#030913" />
+  <title>COSMOWR | コスモウォー</title>
+  <link rel="icon" href="/emblem.svg" /><link
+    rel="apple-touch-icon"
+    href="/icon192.png"
+  /><link rel="manifest" href="/game.webmanifest" />
+  <link rel="stylesheet" href="./style.css" />
+  <body>
+    <div id="space" hidden>
+      <div id="sky"></div>
+      <canvas id="game"></canvas><canvas id="hud"></canvas>
+      <button
+        id="pause"
+        class="square"
+        aria-label="一時停止"
+        data-i="pause"
+      ></button>
+      <button id="burst">
+        <span data-i="burst"></span><small>一斉射撃</small><b></b>
+      </button>
+      <button id="roll">
+        <span data-i="roll"></span><small>回避</small><b></b>
+      </button>
+      <button id="skip">スキップ <span data-i="next"></span></button>
+    </div>
+    <section id="home">
+      <div id="art"></div>
+      <header>
+        <div class="insignia">
+          <svg width="55" height="40" viewBox="0 0 66 44" fill="currentColor">
+            <path
+              d="M33 0 51 40 33 30 15 40ZM33 14 28 28 33 25 38 28Z"
+              fill-rule="evenodd"
+            />
+            <path
+              d="M0 12 22 19 19 25 7 21ZM9 25 18 28 15 34ZM66 12 44 19 47 25 59 21ZM57 25 48 28 51 34Z"
+            />
+          </svg>
+          <div>ORBITAL<br />FLEET</div>
+        </div>
+        <nav>
+          <button class="square sound" aria-label="サウンド"></button
+          ><button
+            class="square"
+            id="settings"
+            aria-label="設定"
+            data-i="gear"
+          ></button
+          ><button
+            class="square"
+            id="full"
+            aria-label="全画面"
+            data-i="full"
+          ></button>
+        </nav>
+      </header>
+      <main>
+        <div class="kicker"><i></i> SPACE COMBAT <i></i></div>
+        <h1>COSMOWR</h1>
+        <div class="kana">コスモウォー</div>
+        <div class="actions">
+          <button class="primary" id="launch">
+            出撃する <span data-i="next"></span>
+          </button>
+          <button id="trailer"><span data-i="play"></span>トレーラー</button>
+        </div>
+      </main>
+      <footer>
+        <div class="score">
+          <span data-i="cup"></span> BEST SCORE
+          <strong id="best">000000</strong>
+        </div>
+        <button id="help"><span data-i="pad"></span> 操作方法</button>
+      </footer>
+    </section>
+    <dialog id="panel">
+      <form method="dialog">
+        <button class="close" aria-label="閉じる" data-i="close"></button>
+      </form>
+      <div id="contents"></div>
+    </dialog>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
