@@ -34,15 +34,26 @@ export function battle({ opt, demo, finish, leave }) {
     metalness: 0.18,
     flatShading: true,
   })
+  const farMaterial = new T.MeshLambertMaterial({
+    vertexColors: true,
+    side: T.DoubleSide,
+  })
   const fleet = {}
   for (let [type, count] of Object.entries({
     hero: 1,
+    distantAlly: 26,
+    distantEnemy: 26,
+    distantCarrier: 6,
     enemy: 45,
     ally: 28,
     carrier: 6,
     boss: 1,
   })) {
-    const mesh = new T.InstancedMesh(hull(type), mat, count)
+    const mesh = new T.InstancedMesh(
+      hull(type),
+      type.startsWith('distant') ? farMaterial : mat,
+      count,
+    )
     mesh.frustumCulled = false
     mesh.instanceMatrix.setUsage(T.DynamicDrawUsage)
     fleet[type] = mesh
@@ -193,6 +204,7 @@ export function battle({ opt, demo, finish, leave }) {
     }
     mat.map.dispose()
     mat.dispose()
+    farMaterial.dispose()
   }
   function spawn(i, boss = false) {
     let phase = rnd() * 6.28
@@ -461,12 +473,13 @@ export function battle({ opt, demo, finish, leave }) {
         1.85 * Math.exp(-t * 0.81) +
         0.72 * Math.exp(-Math.pow((t - 7) * 1.6, 2))
       : 1
+    const low = quality === 'low' || (quality === 'auto' && fps < 50)
     let heroScale = 0.515 * factor * cinematic
     for (let i = 0; i < 6; i++) {
       let side = i % 2 ? 1 : -1,
         j = Math.floor(i / 2)
       ship(
-        'carrier',
+        low || (quality !== 'high' && j > 0) ? 'distantCarrier' : 'carrier',
         0.5 + side * (0.43 - j * 0.103) + ox + 0.055 * sin(t * 0.09 + j),
         0.24 + 0.13 * j + oy + 0.09 * side,
         250 + j * 85,
@@ -481,7 +494,13 @@ export function battle({ opt, demo, finish, leave }) {
         v = 0.12 + a.v * 0.49 + 0.12 * sin(t * 0.61 + a.u * 62) + oy
       let sx = a.sign > 0 ? u : 1 - u
       ship(
-        a.sign > 0 ? 'ally' : 'enemy',
+        low || (quality !== 'high' && a.z > 185)
+          ? a.sign > 0
+            ? 'distantAlly'
+            : 'distantEnemy'
+          : a.sign > 0
+            ? 'ally'
+            : 'enemy',
         sx,
         v,
         a.z,

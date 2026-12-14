@@ -59,7 +59,33 @@ export function hull(kind) {
     ivory = 0xd6dbe0,
     red = 0xf54b16,
     black = 0x060f1a
-  if (kind === 'hero' || kind === 'ally') {
+  if (kind === 'distantAlly' || kind === 'distantEnemy') {
+    const friendly = kind === 'distantAlly'
+    const paint = friendly ? ivory : 0x953434
+    const nose = [0, 0, -3],
+      ridge = [0, 0.72, 1.4],
+      tail = [0, -0.4, 1.4]
+    for (const sign of [-1, 1]) {
+      const tip = [
+        sign * (friendly ? 3.4 : 2.5),
+        friendly ? 0 : 0.88,
+        friendly ? 1.65 : -1.15,
+      ]
+      face(paint, nose, tip, ridge)
+      face(gray, nose, tip, tail)
+      face(dark, ridge, tip, tail)
+    }
+  } else if (kind === 'distantCarrier') {
+    box(gray, 0, 0, 0, 2, 1, 10)
+    box(dark, 0, 0, 2, 3.6, 0.8, 7)
+    box(gray, 0, 1.25, 3.5, 1.5, 1.4, 2)
+    for (let side of [-1, 1]) {
+      box(gray, side * 3, 0.4, 4, 1.6, 0.85, 5)
+      box(ivory, side * 4.62, 0.48, 4, 0.06, 0.07, 4.85)
+      for (let i = 0; i < 6; i++)
+        box(0xffae41, side * 4.65, 0.1, i * 1.2, 0.04, 0.06, 0.33)
+    }
+  } else if (kind === 'hero' || kind === 'ally') {
     let hero = kind === 'hero'
     tube(ivory, 0, 0, -3.5, 0.06, 0.1, 0.62, 0.69)
     tube(gray, 0, 0, 0.1, 0.62, 1.9, 0.35, 0.65)
